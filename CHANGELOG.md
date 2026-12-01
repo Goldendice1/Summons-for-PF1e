@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- Summon Nature's Ally support: new compendiums for Summon Minor Ally and Summon Nature's Ally I–IX
+- Spell mode toggle (Summon Monster / Summon Nature's Ally / Misc) in the summon dialog that filters the compendium list; the last-used mode is remembered per user
+- `summonType` option for `SummonMonster.open(actor, { summonType })`
+- Compendium sidebar now groups packs into Summon Monster and Summon Nature's Ally subfolders
+
 ## [1.0.0] - 2024
 
 ### Added

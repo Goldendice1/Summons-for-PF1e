@@ -1,8 +1,10 @@
 /**
  * Dialog for summoning monsters
  */
+import { MODULE_ID } from './config.js';
 import { getConfig } from './settings.js';
 import { SummonManager } from './summon-manager.js';
+import { SUMMON_TYPES, groupPacksBySummonType, resolveSummonType } from './summon-types.js';
 
 export class SummonDialog extends Dialog {
     constructor(summonerActor, summonerToken, defaults = {}, options = {}, onSummon = null) {
@@ -36,15 +38,50 @@ export class SummonDialog extends Dialog {
         return super.close(options);
     }
 
-    static _getContent(summonerActor, summonerToken, config, defaults = {}) {
-        // Build pack options
-        const packOptions = `<option value=""></option>` + game.packs
-            .filter(p => p.documentName === "Actor" && 
-                    config.packSource.includes(p.metadata.packageName) && 
-                    !config.ignoreCompendiums?.includes(p.metadata.name) && 
-                    p.visible)
+    /**
+     * Summon packs visible to this user, grouped by summon family (Monster / Nature's Ally / Misc).
+     */
+    static _getPackGroups(config) {
+        return groupPacksBySummonType(game.packs.filter(p =>
+            p.documentName === "Actor" &&
+            config.packSource.includes(p.metadata.packageName) &&
+            !config.ignoreCompendiums?.includes(p.metadata.name) &&
+            p.visible
+        ));
+    }
+
+    static _buildPackOptions(packs = []) {
+        return `<option value=""></option>` + packs
             .map(p => `<option value="${p.collection}">${p.title}</option>`)
             .join('');
+    }
+
+    static _getLastSummonType() {
+        try {
+            return game.settings.get(MODULE_ID, "lastSummonType");
+        } catch {
+            return undefined;
+        }
+    }
+
+    static _getContent(summonerActor, summonerToken, config, defaults = {}) {
+        // Build pack options for the initial summon mode
+        const packGroups = SummonDialog._getPackGroups(config);
+        const summonType = resolveSummonType(packGroups, defaults.summonType, SummonDialog._getLastSummonType());
+        const packOptions = SummonDialog._buildPackOptions(packGroups[summonType]);
+
+        // Mode toggle — only worth showing when more than one mode has packs
+        const availableTypes = Object.entries(SUMMON_TYPES).filter(([type]) => packGroups[type].length);
+        const summonTypeToggle = availableTypes.length > 1 ? `
+                <div class="form-group">
+                    <label>Spell:</label>
+                    <div class="summon-type-toggle" style="display:flex; flex-wrap:wrap; gap:0 1em;">
+                        ${availableTypes.map(([type, label]) => `
+                        <label style="flex:0 0 auto; display:flex; align-items:center; gap:0.25em; font-weight:normal; white-space:nowrap;">
+                            <input type="radio" name="summonType" value="${type}"${type === summonType ? " checked" : ""}>${label}
+                        </label>`).join('')}
+                    </div>
+                </div>` : "";
 
         // Build spellbook options
         const spellbooks = summonerActor.system?.attributes?.spells?.spellbooks || {};
@@ -88,6 +125,7 @@ export class SummonDialog extends Dialog {
                     <label>CL Override:</label>
                     <input type="number" id="clOverride" placeholder="CL (e.g. for scrolls)">
                 </div>
+                ${summonTypeToggle}
                 <div class="form-group">
                     <label>Summon From:</label>
                     <select id="sourceSelect">${packOptions}</select>
@@ -176,7 +214,16 @@ export class SummonDialog extends Dialog {
 
     static _onRender(html, config) {
         html.find('#sourceSelect').change((event) => SummonDialog._populateMonster(html, event));
-        
+
+        // Switching summon mode swaps the compendium list and clears the creature list
+        html.find('input[name="summonType"]').change((event) => {
+            const summonType = event.target.value;
+            const packGroups = SummonDialog._getPackGroups(config);
+            html.find('#sourceSelect').html(SummonDialog._buildPackOptions(packGroups[summonType])).trigger('change');
+            game.settings.set(MODULE_ID, "lastSummonType", summonType)
+                .catch(err => console.warn(`${MODULE_ID} | Could not save last summon mode:`, err));
+        });
+
         function updateTemplateState() {
             const monsterSelect = html.find("#monsterSelect");
             const templateSelect = html.find("#template");

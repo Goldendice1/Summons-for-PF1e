@@ -2,6 +2,7 @@
  * Register module settings
  */
 import { MODULE_ID, SUMMON_CONFIG } from './config.js';
+import { DEFAULT_SUMMON_TYPE } from './summon-types.js';
 
 export function registerSettings() {
     game.settings.register(MODULE_ID, "packSource", {
@@ -95,6 +96,14 @@ export function registerSettings() {
         config: true,
         type: Boolean,
         default: false
+    });
+
+    // Remembers which summon mode (Summon Monster / Nature's Ally / Misc) each user last used
+    game.settings.register(MODULE_ID, "lastSummonType", {
+        scope: "client",
+        config: false,
+        type: String,
+        default: DEFAULT_SUMMON_TYPE
     });
 }
 

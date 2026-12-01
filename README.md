@@ -8,6 +8,7 @@ A comprehensive Foundry VTT module for automating creature summoning in the Path
 - **Portal Integration**: Visual creature placement using the Portal module
 - **Automatic Duration Tracking**: Tracks summon durations in both combat and exploration modes
 - **Combat Integration**: Automatically adds summoned creatures to initiative tracker
+- **Summon Monster & Summon Nature's Ally**: Toggle between Summon Monster, Summon Nature's Ally, and Misc modes in the dialog; only that mode's compendiums are listed
 - **Template Support**: Apply Celestial, Fiendish, Entropic, or Resolute templates
 - **Buff Options**:
   - Augment Summoning feat
@@ -53,6 +54,7 @@ Releases are published on the [GitHub Releases page](https://github.com/Goldendi
 2. Click the "Summon" button on the character sheet header, or use `SummonMonster.open()` in a macro
 3. Configure your summon options:
    - Choose spellbook and caster level
+   - Choose a spell mode (Summon Monster, Summon Nature's Ally, or Misc)
    - Select compendium source
    - Pick creature to summon
    - Choose template (if applicable)
@@ -81,6 +83,12 @@ Or with a specific actor:
 ```javascript
 const actor = game.actors.getName("Character Name");
 SummonMonster.open(actor);
+```
+
+Or opening straight into a specific mode (`"monster"`, `"naturesAlly"`, or `"misc"`):
+
+```javascript
+SummonMonster.open(null, { summonType: "naturesAlly" });
 ```
 
 ## Configuration

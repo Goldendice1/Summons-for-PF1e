@@ -6,13 +6,16 @@ The Summons for PF1e module exposes an API that can be used by macros, other mod
 
 ## Main API
 
-### SummonMonster.open(actor)
+### SummonMonster.open(actor, defaults)
 
 Opens the summon dialog for the specified actor.
 
 **Parameters:**
 
 - `actor` (Actor|null): The actor to use as summoner. If null, uses selected token or player's character.
+- `defaults` (Object, optional): Initial dialog values
+  - `summonType` (`"monster"` | `"naturesAlly"` | `"misc"`): Mode to open in. Defaults to the mode the user last selected.
+  - `conjurersFocus` (boolean): Pre-check Conjurer's Focus (minutes per level)
 
 **Returns:** void
 
@@ -29,6 +32,9 @@ SummonMonster.open(wizard);
 // Open for actor by ID
 const actor = game.actors.get("actorId123");
 SummonMonster.open(actor);
+
+// Open in Summon Nature's Ally mode
+SummonMonster.open(null, { summonType: "naturesAlly" });
 ```
 
 **Errors:**

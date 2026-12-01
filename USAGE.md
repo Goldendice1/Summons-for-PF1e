@@ -25,6 +25,7 @@
    - **Spellbook**: Choose which spellcasting class to use
      - Shows current caster level with conjuration bonuses
    - **CL Override**: Optional override for scrolls or special situations
+   - **Spell**: Toggle between Summon Monster, Summon Nature's Ally, and Misc. Only the selected mode's compendiums appear under Summon From. The dialog remembers the mode you last picked.
    - **Summon From**: Select the compendium containing your creatures
    - **Summon**: Choose the specific creature
    - **Template**: Choose Celestial, Fiendish, Entropic, or Resolute (if applicable)
@@ -166,6 +167,15 @@ SummonMonster.open();
 const actor = game.actors.getName("Wizard");
 SummonMonster.open(actor);
 ```
+
+### Macro for a Specific Summon Mode
+
+```javascript
+// Open directly in Summon Nature's Ally mode ("monster", "naturesAlly", or "misc")
+SummonMonster.open(null, { summonType: "naturesAlly" });
+```
+
+Compendiums are sorted into modes by name ("Summon Monster …", "Summon Nature's Ally …" / "Summon Minor Ally"); anything else is Misc. A compendium can also be assigned explicitly with the pack flag `flags: { "summons-for-pf1e": { "summonType": "naturesAlly" } }` in its module manifest.
 
 ### Macro with Token Selection
 

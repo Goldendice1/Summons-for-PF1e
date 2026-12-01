@@ -40,6 +40,11 @@
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "summons-for-pf1e": {
+          "summonType": "monster"
+        }
       }
     },
     {
@@ -51,6 +56,11 @@
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "summons-for-pf1e": {
+          "summonType": "monster"
+        }
       }
     },
     {
@@ -62,6 +72,11 @@
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "summons-for-pf1e": {
+          "summonType": "monster"
+        }
       }
     },
     {
@@ -84,6 +99,11 @@
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "summons-for-pf1e": {
+          "summonType": "monster"
+        }
       }
     },
     {
@@ -95,6 +115,11 @@
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "summons-for-pf1e": {
+          "summonType": "monster"
+        }
       }
     },
     {
@@ -106,6 +131,11 @@
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "summons-for-pf1e": {
+          "summonType": "monster"
+        }
       }
     },
     {
@@ -117,6 +147,11 @@
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "summons-for-pf1e": {
+          "summonType": "monster"
+        }
       }
     },
     {
@@ -128,6 +163,11 @@
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "summons-for-pf1e": {
+          "summonType": "monster"
+        }
       }
     },
     {
@@ -139,6 +179,11 @@
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "summons-for-pf1e": {
+          "summonType": "monster"
+        }
       }
     },
     {
@@ -150,6 +195,171 @@
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "summons-for-pf1e": {
+          "summonType": "monster"
+        }
+      }
+    },
+    {
+      "name": "summon-minor-ally",
+      "label": "Summon Minor Ally",
+      "path": "packs/summon-minor-ally",
+      "type": "Actor",
+      "system": "pf1",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "summons-for-pf1e": {
+          "summonType": "naturesAlly"
+        }
+      }
+    },
+    {
+      "name": "summon-natures-ally-i",
+      "label": "Summon Nature's Ally I",
+      "path": "packs/summon-natures-ally-i",
+      "type": "Actor",
+      "system": "pf1",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "summons-for-pf1e": {
+          "summonType": "naturesAlly"
+        }
+      }
+    },
+    {
+      "name": "summon-natures-ally-ii",
+      "label": "Summon Nature's Ally II",
+      "path": "packs/summon-natures-ally-ii",
+      "type": "Actor",
+      "system": "pf1",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "summons-for-pf1e": {
+          "summonType": "naturesAlly"
+        }
+      }
+    },
+    {
+      "name": "summon-natures-ally-iii",
+      "label": "Summon Nature's Ally III",
+      "path": "packs/summon-natures-ally-iii",
+      "type": "Actor",
+      "system": "pf1",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "summons-for-pf1e": {
+          "summonType": "naturesAlly"
+        }
+      }
+    },
+    {
+      "name": "summon-natures-ally-iv",
+      "label": "Summon Nature's Ally IV",
+      "path": "packs/summon-natures-ally-iv",
+      "type": "Actor",
+      "system": "pf1",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "summons-for-pf1e": {
+          "summonType": "naturesAlly"
+        }
+      }
+    },
+    {
+      "name": "summon-natures-ally-v",
+      "label": "Summon Nature's Ally V",
+      "path": "packs/summon-natures-ally-v",
+      "type": "Actor",
+      "system": "pf1",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "summons-for-pf1e": {
+          "summonType": "naturesAlly"
+        }
+      }
+    },
+    {
+      "name": "summon-natures-ally-vi",
+      "label": "Summon Nature's Ally VI",
+      "path": "packs/summon-natures-ally-vi",
+      "type": "Actor",
+      "system": "pf1",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "summons-for-pf1e": {
+          "summonType": "naturesAlly"
+        }
+      }
+    },
+    {
+      "name": "summon-natures-ally-vii",
+      "label": "Summon Nature's Ally VII",
+      "path": "packs/summon-natures-ally-vii",
+      "type": "Actor",
+      "system": "pf1",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "summons-for-pf1e": {
+          "summonType": "naturesAlly"
+        }
+      }
+    },
+    {
+      "name": "summon-natures-ally-viii",
+      "label": "Summon Nature's Ally VIII",
+      "path": "packs/summon-natures-ally-viii",
+      "type": "Actor",
+      "system": "pf1",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "summons-for-pf1e": {
+          "summonType": "naturesAlly"
+        }
+      }
+    },
+    {
+      "name": "summon-natures-ally-ix",
+      "label": "Summon Nature's Ally IX",
+      "path": "packs/summon-natures-ally-ix",
+      "type": "Actor",
+      "system": "pf1",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "summons-for-pf1e": {
+          "summonType": "naturesAlly"
+        }
       }
     },
     {
@@ -161,6 +371,11 @@
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "summons-for-pf1e": {
+          "summonType": "misc"
+        }
       }
     }
   ],
@@ -171,20 +386,47 @@
       "packs": [
         "summon-macros",
         "summon-templates",
-        "summon-minor-monster",
-        "summon-monster-i",
-        "summon-monster-ii",
-        "summon-monster-iii",
-        "summon-monster-iv",
-        "summon-monster-v",
-        "summon-monster-vi",
-        "summon-monster-vii",
-        "summon-monster-viii",
-        "summon-monster-ix",
         "summon-misc"
       ],
       "color": null,
-      "folders": []
+      "folders": [
+        {
+          "name": "Summon Monster",
+          "sorting": "m",
+          "packs": [
+            "summon-minor-monster",
+            "summon-monster-i",
+            "summon-monster-ii",
+            "summon-monster-iii",
+            "summon-monster-iv",
+            "summon-monster-v",
+            "summon-monster-vi",
+            "summon-monster-vii",
+            "summon-monster-viii",
+            "summon-monster-ix"
+          ],
+          "color": null,
+          "folders": []
+        },
+        {
+          "name": "Summon Nature's Ally",
+          "sorting": "m",
+          "packs": [
+            "summon-minor-ally",
+            "summon-natures-ally-i",
+            "summon-natures-ally-ii",
+            "summon-natures-ally-iii",
+            "summon-natures-ally-iv",
+            "summon-natures-ally-v",
+            "summon-natures-ally-vi",
+            "summon-natures-ally-vii",
+            "summon-natures-ally-viii",
+            "summon-natures-ally-ix"
+          ],
+          "color": null,
+          "folders": []
+        }
+      ]
     }
   ],
   "url": "https://github.com/Goldendice1/Summons-for-PF1e",
@@ -197,7 +439,9 @@
       "path": "lang/en.json"
     }
   ],
-  "esmodules": ["scripts/main.js"],
+  "esmodules": [
+    "scripts/main.js"
+  ],
   "flags": {},
   "_comment": {
     "_message": "For testing, use these instead:",
